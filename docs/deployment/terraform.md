@@ -1,12 +1,17 @@
 # Terraform Deployment Template
 
-Use the repository Terraform template to provision the Azure infrastructure,
-create the configured Foundry resources and agents, and deploy the application.
+The repository Terraform template attempts to provision Azure infrastructure,
+create configured Foundry resources and agents, and deploy the application.
 
 !!! warning "Review values before applying"
     The supplied `terraform.tfvars` is a demo configuration. Review regions,
     resource names, model availability, quotas, and subscription constraints
-    before running an apply in your environment.
+    before running an apply in your environment. The configured GPT-4o version is
+    deprecated and both FLUX models have January 2027 retirement dates; check the
+    [current model schedule](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule).
+    The sample enables an ACR admin account and public Key Vault access and stores
+    a storage connection string; protect Terraform state and review these settings.
+    The documentation review did not execute an Azure deployment.
 
 ## Template files
 
@@ -21,7 +26,8 @@ create the configured Foundry resources and agents, and deploy the application.
 ## Deploy
 
 1. Review and update the [Terraform variable template](https://github.com/Cloud2BR-MSFTLearningHub/Agentic-AI-Media-Assistant/blob/main/terraform-infrastructure/terraform.tfvars).
-2. Sign in with `az login` and select the target subscription.
+2. Sign in with `az login` and select the target subscription. Ensure the caller
+   can create the required role assignments; Contributor alone is insufficient.
 3. Run `terraform init`, then review `terraform plan -var-file terraform.tfvars`.
 4. Apply the approved plan with `terraform apply -var-file terraform.tfvars`.
 

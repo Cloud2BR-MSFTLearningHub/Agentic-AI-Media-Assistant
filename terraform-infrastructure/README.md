@@ -4,7 +4,7 @@ Costa Rica
 
 [![GitHub](https://img.shields.io/badge/--181717?logo=github&logoColor=ffffff)](https://github.com/) [Cloud2BR OSS - Learning Hub](https://github.com/Cloud2BR-MSFTLearningHub)
 
-Last updated: 2026-01-20
+Last updated: 2026-12-06
 
 ----------
 
@@ -39,10 +39,25 @@ Last updated: 2026-01-20
 ## Prerequisites
 
 - An `Azure subscription is required`. All other resources, including instructions for creating a Resource Group, are provided in this workshop.
-- `Contributor role assigned or any custom role that allows`: access to manage all resources, and the ability to deploy resources within subscription.
+- Deployment permissions to manage the required resources and create role
+  assignments at their scopes. Contributor alone cannot create Azure RBAC role
+  assignments; coordinate appropriately scoped authorization with an administrator.
 - Please ensure that:
-  - [Terraform is installed on your local machine](https://developer.hashicorp.com/terraform/tutorials/azure-get-started/install-cli#install-terraform).
+  - [Terraform 1.5 or later is installed](https://developer.hashicorp.com/terraform/tutorials/azure-get-started/install-cli#install-terraform).
   - [Install the Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) to work with both Terraform and Azure commands.
+  - Python and both `pwsh` and `PowerShell` command names are available for the
+    configuration's local scripts; verify compatibility with your host platform.
+  - Model versions, regional availability, quotas and API compatibility are
+    verified against the [retirement schedule](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule).
+    The configured GPT-4o version is deprecated; both FLUX versions are scheduled
+    to retire in January 2027. See the [main guide](../README.md) for dates.
+
+> [!WARNING]
+> This sample enables the ACR admin account, stores a storage connection string
+> in Key Vault and enables public Key Vault access in its supplied variables.
+> Protect Terraform state and review network and identity settings before use.
+> A private endpoint does not disable public access. No deployment was performed
+> during the December 2026 documentation review.
 
 ## Overview 
 
