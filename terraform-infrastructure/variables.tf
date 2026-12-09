@@ -335,7 +335,7 @@ variable "oss_diffusers_model_id" {
 
 variable "oss_diffusers_device" {
   type        = string
-  description = "Diffusers device hint for in-app OSS generation (cpu|cuda). Default cpu." 
+  description = "Diffusers device hint for in-app OSS generation (cpu|cuda). Default cpu."
   default     = "cpu"
 }
 
